@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MARKER_FILE="$HOME/.dotfiles/.dc_setup_done"
+if [ -f "$MARKER_FILE" ]; then
+  exit 0
+fi
+
+for cmd in curl git; do
+  if ! command -v "$cmd" >/dev/null 2>&1; then
+    echo "Error: '$cmd' is required. Please install it in your Dockerfile." >&2
+    exit 1
+  fi
+done
+
+curl -fsSL https://mise.run | sh
+eval "$("$HOME/.local/bin/mise" activate bash)"
+
+mise use -g \
+  helix@latest \
+  herdr@latest \
+  hunk@latest \
+  gh@latest
+
+gh auth setup-git
+
+mkdir -p "$HOME/.dotfiles"
+
+cat << 'EOF' > "$HOME/.dotfiles/.customrc"
+if [ -x "$HOME/.local/bin/mise" ]; then
+  eval "$("$HOME/.local/bin/mise" activate bash)"
+fi
+
+export EDITOR="hx"
+export VISUAL="hx"
+EOF
+
+touch "$HOME/.bashrc"
+if ! grep -qF '.dotfiles/.customrc' "$HOME/.bashrc"; then
+  cat << 'EOF' >> "$HOME/.bashrc"
+
+[ -f "$HOME/.dotfiles/.customrc" ] && source "$HOME/.dotfiles/.customrc"
+EOF
+fi
+
+touch "$MARKER_FILE"
+echo "Setup complete!"
