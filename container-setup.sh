@@ -16,6 +16,8 @@ done
 curl -fsSL https://mise.run | sh
 eval "$("$HOME/.local/bin/mise" activate bash)"
 
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+
 mise use -g \
   helix@latest \
   herdr@latest \
