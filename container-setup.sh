@@ -33,6 +33,10 @@ if [ -x "$HOME/.local/bin/mise" ]; then
   eval "$("$HOME/.local/bin/mise" activate bash)"
 fi
 
+if [ "$TERM" = "xterm" ] || [ -z "$TERM" ]; then
+  export TERM="xterm-256color"
+fi
+
 export EDITOR="hx"
 export VISUAL="hx"
 EOF
