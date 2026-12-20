@@ -70,7 +70,7 @@ dcrun(){
   devcontainer up --workspace-folder . "${env_args[@]}" "$@" && \
   devcontainer exec --workspace-folder . "${env_args[@]}" \
     bash -c '
-      curl -fsSL "https://raw.githubusercontent.com/yuasalily/setup/main/container-setup.sh" | bash
+      curl -fsSL "https://raw.githubusercontent.com/yuasalily/setup/refs/heads/main/container-setup.sh" | bash
       command -v gh >/dev/null 2>&1 && gh auth setup-git
       exec bash
     '
