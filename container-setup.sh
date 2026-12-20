@@ -41,6 +41,12 @@ export EDITOR="hx"
 export VISUAL="hx"
 EOF
 
+mkdir -p "$HOME/.config/herdr"
+cat << 'EOF' > "$HOME/.config/herdr/config.toml"
+[terminal]
+default_shell = "/bin/bash"
+EOF
+
 touch "$HOME/.bashrc"
 if ! grep -qF '.dotfiles/.customrc' "$HOME/.bashrc"; then
   cat << 'EOF' >> "$HOME/.bashrc"
@@ -50,4 +56,4 @@ EOF
 fi
 
 touch "$MARKER_FILE"
-echo "Setup complete!"
+echo "Setup complete! Open a new terminal or run 'source ~/.bashrc' to apply changes."
