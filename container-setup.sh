@@ -22,7 +22,11 @@ mise use -g \
   helix@latest \
   herdr@latest \
   hunk@latest \
-  gh@latest
+  gh@latest \
+  node@lts \
+  npm:typescript@latest \
+  npm:typescript-language-server@latest \
+  npm:prettier@latest
 
 gh auth setup-git
 
@@ -45,6 +49,19 @@ mkdir -p "$HOME/.config/herdr"
 cat << 'EOF' > "$HOME/.config/herdr/config.toml"
 [terminal]
 default_shell = "/bin/bash"
+EOF
+
+mkdir -p "$HOME/.config/helix"
+cat << 'EOF' > "$HOME/.config/helix/languages.toml"
+[[language]]
+name = "typescript"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
+
+[[language]]
+name = "tsx"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "typescript"] }
 EOF
 
 touch "$HOME/.bashrc"
