@@ -25,7 +25,6 @@ mise use -g \
   gh@latest \
   node@lts \
   npm:typescript@latest \
-  npm:typescript-language-server@latest \
   npm:prettier@latest
 
 gh auth setup-git
@@ -54,13 +53,19 @@ EOF
 
 mkdir -p "$HOME/.config/helix"
 cat << 'EOF' > "$HOME/.config/helix/languages.toml"
+[language-server.tsc]
+command = "tsc"
+args = ["--lsp", "--stdio"]
+
 [[language]]
 name = "typescript"
+language-servers = ["tsc"]
 auto-format = true
 formatter = { command = "prettier", args = ["--parser", "typescript"] }
 
 [[language]]
 name = "tsx"
+language-servers = ["tsc"]
 auto-format = true
 formatter = { command = "prettier", args = ["--parser", "typescript"] }
 EOF
