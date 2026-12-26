@@ -39,6 +39,7 @@ curl -fsSL "https://raw.githubusercontent.com/wezterm/wezterm/refs/heads/main/as
 curl -fsSL https://mise.run | sh
 eval "$("$HOME/.local/bin/mise" activate bash)"
 curl -fsSL https://raw.githubusercontent.com/devcontainers/cli/main/scripts/install.sh | sh
+curl -fsSL https://antigravity.google/cli/install.sh | bash
 
 mise use -g gh@latest
 
