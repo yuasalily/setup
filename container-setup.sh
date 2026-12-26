@@ -52,10 +52,23 @@ new_cwd = "current"
 EOF
 
 mkdir -p "$HOME/.config/helix"
+cat << 'EOF' > "$HOME/.config/helix/config.toml"
+[editor.lsp]
+display-inlay-hints = true
+EOF
+
 cat << 'EOF' > "$HOME/.config/helix/languages.toml"
 [language-server.tsc]
 command = "tsc"
 args = ["--lsp", "--stdio"]
+
+[language-server.tsc.config.typescript.inlayHints]
+parameterNames = { enabled = "all" }
+parameterTypes = { enabled = true }
+variableTypes = { enabled = true }
+propertyDeclarationTypes = { enabled = true }
+functionLikeReturnTypes = { enabled = true }
+enumMemberValues = { enabled = true }
 
 [[language]]
 name = "typescript"
