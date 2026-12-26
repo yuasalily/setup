@@ -49,6 +49,7 @@ mkdir -p "$HOME/.config/herdr"
 cat << 'EOF' > "$HOME/.config/herdr/config.toml"
 [terminal]
 default_shell = "/bin/bash"
+new_cwd = "current"
 EOF
 
 mkdir -p "$HOME/.config/helix"
