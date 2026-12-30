@@ -28,7 +28,7 @@ mise use -g \
   npm:typescript@latest \
   npm:prettier@latest
 
-gh auth setup-git
+gh auth status >/dev/null 2>&1 && gh auth setup-git || true
 
 mkdir -p "$HOME/.dotfiles"
 
