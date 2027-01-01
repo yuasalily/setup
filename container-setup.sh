@@ -92,7 +92,7 @@ cat << 'EOF' > "$HOME/.gemini/antigravity-cli/settings.json"
   "agentMode": "accept-edits",
   "permissions": {
     "allow": [
-      "read_file(*)",
+      "write_file(*)",
       "command(*)"
     ],
     "ask": [
