@@ -86,6 +86,31 @@ auto-format = true
 formatter = { command = "prettier", args = ["--parser", "typescript"] }
 EOF
 
+mkdir -p "$HOME/.gemini/antigravity-cli"
+cat << 'EOF' > "$HOME/.gemini/antigravity-cli/settings.json"
+{
+  "agentMode": "accept-edits",
+  "permissions": {
+    "allow": [
+      "read_file(*)",
+      "command(*)"
+    ],
+    "ask": [
+      "command(git push)",
+      "command(curl)",
+      "command(wget)"
+    ],
+    "deny": [
+      "command(rm -rf)",
+      "command(git push --force)",
+      "command(git push -f)",
+      "command(git reset --hard)",
+      "command(sudo)"
+    ]
+  }
+}
+EOF
+
 touch "$HOME/.bashrc"
 if ! grep -qF '.dotfiles/.customrc' "$HOME/.bashrc"; then
   cat << 'EOF' >> "$HOME/.bashrc"
